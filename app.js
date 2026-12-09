@@ -11,6 +11,8 @@ const connectDB = require('./config/database');
 const Student = require('./models/Student');
 const studentRoutes = require('./routes/studentRoute');
 const teacherRoutes = require('./routes/teacherRoute');
+const authRoutes = require('./routes/authRoute');
+const authMiddleware = require('./middleware/authMiddleware');
 const errorHandler = require('./middleware/errorHandler');
 
 const app = express();
@@ -23,6 +25,17 @@ const app = express();
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(express.static('public', { index: false }));
+app.use((req, res, next) => {
+    res.cookie = (name, value, options = {}) => {
+        const attributes = [`${name}=${encodeURIComponent(value)}`, `Max-Age=${Math.floor((options.maxAge || 0) / 1000)}`, `Path=/`];
+        if (options.httpOnly) attributes.push('HttpOnly');
+        if (options.sameSite) attributes.push(`SameSite=${options.sameSite}`);
+        if (options.secure) attributes.push('Secure');
+        res.append('Set-Cookie', attributes.join('; '));
+    };
+    res.clearCookie = name => res.append('Set-Cookie', `${name}=; Max-Age=0; Path=/; HttpOnly; SameSite=Lax`);
+    next();
+});
 
 
 // ==========================================
@@ -50,8 +63,9 @@ app.get('/login', (req, res) => {
 // STUDENT ROUTES
 // ==========================================
 
-app.use("/api/students", studentRoutes);
-app.use("/api/teachers", teacherRoutes);
+app.use("/api/students", authMiddleware, studentRoutes);
+app.use('/api/auth', authRoutes);
+app.use("/api/teachers", authMiddleware, teacherRoutes);
 
 
 // ==========================================

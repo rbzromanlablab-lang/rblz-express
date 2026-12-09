@@ -2,6 +2,14 @@
 
 ## 1. Connect MongoDB Atlas
 
+The login uses these server-only environment variables. Add them locally in `.env` and in Render Environment Variables:
+
+```env
+ADMIN_EMAIL=admin@school.local
+ADMIN_PASSWORD=replace-with-a-long-random-password
+JWT_SECRET=replace-with-a-long-random-secret
+```
+
 1. Create an Atlas project and a database deployment.
 2. Create a **database user** with a strong password and read/write access to the application database.
 3. In **Network Access**, add your current IP address for local development. For a basic Render deployment, add `0.0.0.0/0` only if necessary, and keep the database user credentials strong.
