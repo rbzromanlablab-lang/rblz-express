@@ -2,6 +2,14 @@
 let students = [];
 let studentToDelete = null;
 
+async function logout() {
+    try {
+        await fetch('/api/auth/logout', { method: 'POST', credentials: 'same-origin' });
+    } finally {
+        window.location.href = '/login';
+    }
+}
+
 function updateURL(path) {
     history.pushState({}, '', path);
 }

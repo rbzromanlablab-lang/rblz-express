@@ -4,6 +4,14 @@ let currentPage = 1;
 let pagination = { page: 1, totalPages: 1, total: 0, limit: 10 };
 let searchTimeout;
 
+async function logout() {
+    try {
+        await fetch('/api/auth/logout', { method: 'POST', credentials: 'same-origin' });
+    } finally {
+        window.location.href = '/login';
+    }
+}
+
 const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, char => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
 })[char]);
