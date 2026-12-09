@@ -1,0 +1,182 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Students</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="page-shell">
+    <div class="container">
+
+        <header class="hero">
+            <div class="brand-mark" aria-hidden="true">4A</div>
+            <div class="hero-copy">
+                <h1>Students</h1>
+            </div>
+            <a class="hero-link" href="/teachers">View teachers</a>
+            <a class="hero-link" href="/login">Sign in</a>
+        </header>
+
+        <div class="summary">
+            <div class="card total-card">
+                <div>
+                    <p>Total students</p>
+                    <h2 id="totalStudents">0</h2>
+                </div>
+                <span class="card-symbol" aria-hidden="true">◉</span>
+            </div>
+
+            <div class="card bsit-card">
+                <div>
+                    <p>BSIT students</p>
+                    <h2 id="bsitStudents">0</h2>
+                </div>
+                <span class="card-symbol" aria-hidden="true">⌘</span>
+            </div>
+        </div>
+
+        <main class="content">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Student records</h2>
+                </div>
+                <button class="add-btn" onclick="openModal()"><span aria-hidden="true">+</span> Add student</button>
+            </div>
+
+            <div class="filters">
+                <div class="search-box">
+                    <span aria-hidden="true">⌕</span>
+                    <input
+                        type="text"
+                        id="search"
+                        placeholder="Search by name, email ,course, year level or ID"
+                    >
+                </div>
+
+                <select id="courseFilter">
+                    <option value="">All Courses</option>
+                    <option value="BSIT">BSIT</option>
+                    <option value="BSBA">BSBA</option>
+                    <option value="BSOA">BSOA</option>
+                </select>
+
+                <button class="refresh-btn" onclick="loadStudents()">↻ <span>Refresh</span></button>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No.</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Course</th>
+                            <th>Year Level</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="studentTable">
+                        <tr>
+                            <td colspan="6">Loading students...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p id="resultCount">Showing 0 students</p>
+
+        </main>
+    </div>
+    </div>
+
+
+<div class="modal" id="studentModal">
+    <div class="modal-content student-modal-content">
+
+        <div class="student-modal-heading">
+            <div class="student-modal-icon" id="studentModalIcon" aria-hidden="true">+</div>
+            <div>
+                <h2 id="modalTitle">Add Student</h2>
+            </div>
+        </div>
+
+        <form id="studentForm">
+            <input type="hidden" id="studentId">
+
+            <div class="form-field">
+                <label for="name">Student name</label>
+                <input type="text" id="name"
+                    placeholder="e.g. Juan Dela Cruz" required>
+            </div>
+
+            <div class="form-field">
+                <label for="email">Email address</label>
+                <input type="email" id="email"
+                    placeholder="student@email.com" required>
+            </div>
+
+            <div class="form-field">
+                <label for="course">Course</label>
+                <input type="text" id="course"
+                    placeholder="e.g. BSIT" required>
+            </div>
+
+            <div class="form-field">
+                <label for="yearLevel">Year level</label>
+                <input type="number" id="yearLevel"
+                    placeholder="1 to 4" min="1" max="4" required>
+            </div>
+
+            <div class="form-actions">
+                <button type="button" class="cancel-form-btn" onclick="closeModal()">Cancel</button>
+                <button type="submit" class="save-student-btn" id="saveStudentButton">Save Student</button>
+            </div>
+        </form>
+
+    </div>
+</div>
+
+<div class="modal confirmation-modal" id="deleteModal" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle" aria-describedby="deleteModalMessage">
+    <div class="modal-content delete-modal-content">
+        <div class="delete-icon" aria-hidden="true">!</div>
+        <h2 id="deleteModalTitle">Delete student?</h2>
+        <p id="deleteModalMessage">This action cannot be undone.</p>
+        <div class="confirmation-actions">
+            <button type="button" class="cancel-delete-btn" onclick="closeDeleteModal()">Cancel</button>
+            <button type="button" class="confirm-delete-btn" id="confirmDeleteButton">Delete student</button>
+        </div>
+    </div>
+</div>
+
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+
+
+
+<!-- <!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home</title>
+</head>
+<body>
+  <nav>
+    <a href="/home">Home</a> |
+    <a href="/aboutUs">About Us</a> |
+    <a href="/contactUs">Contact Us</a> |
+    <a href="/dashboard">Dashboard</a>
+  </nav>
+  <h1>Home Page</h1>
+  <p>heelo po sa HOME.</p>
+</body>
+</html> -->

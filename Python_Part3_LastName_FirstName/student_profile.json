@@ -1,0 +1,10 @@
+{
+    "name": "Alex Cruz",
+    "course": "BSIT",
+    "year_level": 2,
+    "subjects": [
+        "Python",
+        "Database Systems",
+        "Web Development"
+    ]
+}

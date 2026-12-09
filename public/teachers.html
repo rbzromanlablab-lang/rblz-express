@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teachers</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="page-shell">
+        <div class="container">
+            <header class="hero">
+                <div class="brand-mark" aria-hidden="true">4A</div>
+                <div class="hero-copy">
+                    <p class="eyebrow">SCHOOL MANAGEMENT</p>
+                    <h1>Teachers</h1>
+                    <p>Manage faculty records in one place.</p>
+                </div>
+                <a class="hero-link" href="/students">View students</a>
+                <a class="hero-link" href="/login">Sign in</a>
+            </header>
+
+            <div class="summary">
+                <div class="card total-card">
+                    <div><p>Total teachers</p><h2 id="totalTeachers">0</h2></div>
+                    <span class="card-symbol" aria-hidden="true">◉</span>
+                </div>
+                <div class="card bsit-card">
+                    <div><p>Matching records</p><h2 id="matchingTeachers">0</h2></div>
+                    <span class="card-symbol" aria-hidden="true">⌘</span>
+                </div>
+            </div>
+
+            <main class="content">
+                <div class="section-heading">
+                    <h2>Teacher records</h2>
+                    <button class="add-btn" type="button" onclick="openTeacherModal()"><span aria-hidden="true">+</span> Add teacher</button>
+                </div>
+
+                <div class="filters">
+                    <div class="search-box">
+                        <span aria-hidden="true">⌕</span>
+                        <input id="teacherSearch" type="search" placeholder="Search name, email, department, or specialization">
+                    </div>
+                    <input class="filter-input" id="departmentFilter" type="search" placeholder="Department">
+                    <button class="refresh-btn" type="button" onclick="loadTeachers()">↻ <span>Refresh</span></button>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead><tr><th>No.</th><th>Name</th><th>Email</th><th>Department</th><th>Specialization</th><th>Actions</th></tr></thead>
+                        <tbody id="teacherTable"><tr><td colspan="6">Loading teachers...</td></tr></tbody>
+                    </table>
+                </div>
+
+                <div class="table-footer">
+                    <p id="resultCount">Showing 0 teachers</p>
+                    <div class="pagination" aria-label="Teacher list pagination">
+                        <button id="previousPage" type="button">Previous</button>
+                        <span id="pageStatus">Page 1 of 1</span>
+                        <button id="nextPage" type="button">Next</button>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <div class="modal" id="teacherModal" role="dialog" aria-modal="true" aria-labelledby="teacherModalTitle">
+        <div class="modal-content">
+            <div class="student-modal-heading">
+                <div class="student-modal-icon" id="teacherModalIcon" aria-hidden="true">+</div>
+                <h2 id="teacherModalTitle">Add Teacher</h2>
+            </div>
+            <form id="teacherForm">
+                <input type="hidden" id="teacherId">
+                <div class="form-field"><label for="teacherName">Teacher name</label><input id="teacherName" type="text" placeholder="e.g. Juan Dela Cruz" required></div>
+                <div class="form-field"><label for="teacherEmail">Email address</label><input id="teacherEmail" type="email" placeholder="teacher@email.com" required></div>
+                <div class="form-field"><label for="teacherDepartment">Department</label><input id="teacherDepartment" type="text" placeholder="e.g. College of Computing" required></div>
+                <div class="form-field"><label for="teacherSpecialization">Specialization</label><input id="teacherSpecialization" type="text" placeholder="e.g. Web Development" required></div>
+                <div class="form-actions">
+                    <button class="cancel-form-btn" type="button" onclick="closeTeacherModal()">Cancel</button>
+                    <button class="save-student-btn" id="saveTeacherButton" type="submit">Save Teacher</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal confirmation-modal" id="deleteTeacherModal" role="dialog" aria-modal="true" aria-labelledby="deleteTeacherTitle">
+        <div class="modal-content delete-modal-content">
+            <div class="delete-icon" aria-hidden="true">!</div>
+            <h2 id="deleteTeacherTitle">Delete teacher?</h2>
+            <p id="deleteTeacherMessage">This action cannot be undone.</p>
+            <div class="confirmation-actions">
+                <button class="cancel-delete-btn" type="button" onclick="closeDeleteTeacherModal()">Cancel</button>
+                <button class="confirm-delete-btn" id="confirmDeleteTeacherButton" type="button">Delete teacher</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="teachers.js"></script>
+</body>
+</html>
