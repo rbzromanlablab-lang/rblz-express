@@ -1,4 +1,5 @@
 const crypto = require('node:crypto');
+const LoginLog = require('../models/LoginLog');
 
 const getCredentials = () => ({
     email: (process.env.ADMIN_EMAIL || '').trim().toLowerCase(),
@@ -11,7 +12,7 @@ const signToken = email => {
     return `${payload}.${signature}`;
 };
 
-exports.login = (req, res) => {
+exports.login = async (req, res) => {
     const email = String(req.body.email || '').trim().toLowerCase();
     const password = String(req.body.password || '');
     const credentials = getCredentials();
@@ -25,6 +26,17 @@ exports.login = (req, res) => {
 
     if (email !== credentials.email || !validPassword) {
         return res.status(401).json({ message: 'Invalid email or password.' });
+    }
+
+    try {
+        await LoginLog.create({
+            email,
+            ipAddress: req.headers['x-forwarded-for']?.split(',')[0].trim() || req.ip || 'unknown',
+            userAgent: req.get('user-agent') || 'unknown'
+        });
+    } catch (error) {
+        // A logging failure should not prevent a valid user from signing in.
+        console.error('Login audit log failed:', error.message);
     }
 
     res.cookie('school_session', signToken(email), {
