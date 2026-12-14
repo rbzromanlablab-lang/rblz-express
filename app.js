@@ -1,8 +1,5 @@
-
-// ==========================================
 // MODULE 8
 // EXPRESS JS AND DATABASE INTEGRATION WITH MONGODB
-// ==========================================
 
 require('dotenv').config();
 
@@ -18,10 +15,7 @@ const errorHandler = require('./middleware/errorHandler');
 const app = express();
 app.set('trust proxy', 1);
 
-
-// ==========================================
 // MIDDLEWARE
-// ==========================================
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
@@ -37,11 +31,7 @@ app.use((req, res, next) => {
     res.clearCookie = name => res.append('Set-Cookie', `${name}=; Max-Age=0; Path=/; HttpOnly; SameSite=Lax`);
     next();
 });
-
-
-// ==========================================
 // HOME ROUTE
-// ==========================================
 
 app.get('/', (req, res) => {
     res.redirect('/login');
@@ -59,28 +49,19 @@ app.get('/login', (req, res) => {
     res.redirect('/login.html');
 });
 
-
-// ==========================================
 // STUDENT ROUTES
-// ==========================================
 
 app.use("/api/students", authMiddleware, studentRoutes);
 app.use('/api/auth', authRoutes);
 app.use("/api/teachers", authMiddleware, teacherRoutes);
 
-
-// ==========================================
 // DELETE:
-// ==========================================
 
 app.get("/api/deleteStudent", (req, res) => {
 
 });
 
-
-// ==========================================
 // UPDATE: Modifying an Existing Document
-// ==========================================
 
 app.get("/api/updateCourse", (req, res) => {
 
@@ -100,20 +81,14 @@ app.get("/api/updateCourse", (req, res) => {
 
 });
 
-
-// ==========================================
 // UPDATE: Modifying an Existing Document
-// ==========================================
 
 app.get("/api/updateStudent", (req, res) => {
 
 });
 
-
-// ==========================================
 // READ: Retrieving Documents
 // D. Find documents using conditions
-// ==========================================
 
 app.get("/api/viewAllStudents", (req, res) => {
 
@@ -385,7 +360,6 @@ app.use((req, res) => {
 // ==========================================
 
 app.use(errorHandler);
-
 
 // ==========================================
 // START SERVER
