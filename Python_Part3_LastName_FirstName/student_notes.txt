@@ -1,3 +1,0 @@
-Python Part 3 - File Input and Output
-This line was written using write mode.
-This line was added using append mode.
